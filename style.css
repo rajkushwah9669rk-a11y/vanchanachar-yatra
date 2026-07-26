@@ -1,0 +1,742 @@
+/* =====================================================
+   वंचनाचार यात्रा — इंदौर → महेश्वर
+   Design tokens
+   Kesariya (brand)   : #E0570C
+   Deep Maroon (depth) : #6E1D1D
+   Marigold (accent)   : #F2A007
+   Ivory (background)  : #FFF9F1
+   Ink (text)          : #241A14
+   ===================================================== */
+
+:root{
+    --kesariya:#E0570C;
+    --kesariya-dark:#B8440A;
+    --maroon:#6E1D1D;
+    --marigold:#F2A007;
+    --ivory:#FFF9F1;
+    --ivory-deep:#FBF0DF;
+    --ink:#241A14;
+    --ink-soft:#5A4A40;
+    --line:rgba(110,29,29,.14);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Hind', 'Poppins', sans-serif;
+    color:var(--ink);
+    background:var(--ivory);
+    overflow-x:hidden;
+}
+
+h1,h2,h3,.display{
+    font-family:'Yatra One', cursive, serif;
+    font-weight:400;
+    letter-spacing:.5px;
+}
+
+.eyebrow{
+    font-family:'Rajdhani',sans-serif;
+    font-weight:600;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    font-size:14px;
+    color:var(--marigold);
+}
+
+::selection{
+    background:var(--kesariya);
+    color:#fff;
+}
+
+a{ text-decoration:none; }
+
+img{ max-width:100%; display:block; }
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    background:linear-gradient(180deg, rgba(224,87,12,.98), rgba(184,68,10,.96));
+    padding:14px 0;
+    transition:.4s;
+    box-shadow:0 4px 20px rgba(0,0,0,.12);
+}
+
+.navbar-brand{
+    font-family:'Yatra One', cursive;
+    font-size:26px;
+    letter-spacing:.5px;
+}
+
+.nav-link{
+    color:rgba(255,255,255,.92) !important;
+    margin-left:22px;
+    font-weight:500;
+    font-family:'Rajdhani',sans-serif;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    font-size:15px;
+    position:relative;
+}
+
+.nav-link::after{
+    content:'';
+    position:absolute;
+    left:0; bottom:-4px;
+    width:0; height:2px;
+    background:var(--marigold);
+    transition:.3s;
+}
+
+.nav-link:hover{
+    color:#fff !important;
+}
+
+.nav-link:hover::after{
+    width:100%;
+}
+
+#themeBtn{
+    border-radius:50px;
+    font-size:15px;
+    background:var(--ivory);
+    color:var(--maroon);
+    border:none;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:100vh;
+    position:relative;
+    background:
+        linear-gradient(180deg, rgba(40,15,5,.55) 0%, rgba(40,15,5,.35) 45%, rgba(20,8,4,.85) 100%),
+        url("assets/gallery7.jpg");
+    background-size:cover;
+    background-position:center 30%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:#fff;
+    padding-top:110px;
+    padding-bottom:60px;
+}
+
+.hero::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:repeating-linear-gradient(90deg, rgba(242,160,7,.06) 0 2px, transparent 2px 40px);
+    pointer-events:none;
+}
+
+.hero-content h5{
+    font-family:'Rajdhani',sans-serif;
+    color:var(--marigold);
+    font-size:20px;
+    letter-spacing:5px;
+    text-transform:uppercase;
+    margin-bottom:14px;
+}
+
+.hero-content h2{
+    font-size:32px;
+    font-weight:400;
+    line-height:1.3;
+}
+
+.hero-content h1{
+    font-size:76px;
+    margin-top:20px;
+    margin-bottom:18px;
+    text-shadow:0 6px 30px rgba(0,0,0,.4);
+}
+
+.hero-content p.route{
+    font-family:'Rajdhani',sans-serif;
+    font-size:26px;
+    font-weight:600;
+    letter-spacing:3px;
+    margin-bottom:38px;
+    color:var(--ivory-deep);
+}
+
+.btn-warning{
+    background:var(--kesariya);
+    color:#fff;
+    border:none;
+    padding:15px 42px;
+    font-size:18px;
+    font-weight:600;
+    font-family:'Rajdhani',sans-serif;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    border-radius:50px;
+    transition:.3s;
+    box-shadow:0 10px 30px rgba(224,87,12,.4);
+}
+
+.btn-warning:hover{
+    background:var(--marigold);
+    color:var(--ink);
+    transform:translateY(-3px);
+    box-shadow:0 14px 34px rgba(242,160,7,.45);
+}
+
+.btn-outline-warning{
+    border:2px solid var(--kesariya);
+    color:var(--kesariya);
+    font-family:'Rajdhani',sans-serif;
+    font-weight:600;
+    letter-spacing:1px;
+    border-radius:50px;
+}
+
+.btn-outline-warning:hover{
+    background:var(--kesariya);
+    color:#fff;
+}
+
+/* Countdown — styled like a ticket stub */
+
+.countdown{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    margin-top:44px;
+    flex-wrap:wrap;
+}
+
+.time-box{
+    width:104px;
+    height:104px;
+    background:rgba(255,255,255,.1);
+    border:1px solid rgba(242,160,7,.4);
+    backdrop-filter:blur(10px);
+    border-radius:16px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:#fff;
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+
+.time-box h2{
+    font-family:'Rajdhani',sans-serif;
+    font-size:38px;
+    font-weight:700;
+    margin:0;
+}
+
+.time-box span{
+    font-family:'Rajdhani',sans-serif;
+    font-size:14px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--marigold);
+}
+
+/* ================= SECTION HEADERS ================= */
+
+.section-head{
+    text-align:center;
+    margin-bottom:56px;
+}
+
+.section-head h2{
+    color:var(--maroon);
+    font-size:42px;
+    margin-top:10px;
+    margin-bottom:14px;
+}
+
+.section-head p{
+    color:var(--ink-soft);
+    font-size:17px;
+    max-width:640px;
+    margin:0 auto;
+}
+
+section{ padding:90px 0; }
+
+.bg-sand{ background:var(--ivory-deep); }
+
+/* ================= ABOUT ================= */
+
+.about-card{
+    background:#fff;
+    border-radius:18px;
+    padding:44px 30px;
+    text-align:center;
+    height:100%;
+    border:1px solid var(--line);
+    box-shadow:0 12px 30px rgba(110,29,29,.06);
+    transition:.35s;
+}
+
+.about-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 40px rgba(224,87,12,.15);
+    border-color:var(--kesariya);
+}
+
+.about-card .icon{
+    width:72px;
+    height:72px;
+    border-radius:50%;
+    background:linear-gradient(135deg, var(--kesariya), var(--marigold));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 22px;
+    color:#fff;
+    font-size:28px;
+}
+
+.about-card h4{
+    color:var(--maroon);
+    font-weight:700;
+    margin-bottom:12px;
+    font-family:'Hind',sans-serif;
+}
+
+.about-card p{
+    color:var(--ink-soft);
+    line-height:1.7;
+}
+
+/*================ Schedule ================*/
+
+.schedule-box{
+    background:#fff;
+    border-radius:18px;
+    text-align:center;
+    padding:38px 20px;
+    transition:.35s;
+    border:1px solid var(--line);
+    box-shadow:0 10px 25px rgba(110,29,29,.06);
+    height:100%;
+}
+
+.schedule-box:hover{
+    transform:translateY(-8px);
+    border-color:var(--kesariya);
+}
+
+.schedule-box i{
+    font-size:38px;
+    color:var(--kesariya);
+    margin-bottom:18px;
+}
+
+.schedule-box h4{
+    font-family:'Rajdhani',sans-serif;
+    color:var(--maroon);
+    font-weight:700;
+    font-size:24px;
+    letter-spacing:1px;
+}
+
+.schedule-box p{
+    margin-top:8px;
+    color:var(--ink-soft);
+}
+
+/*================ Route / Yatra Ticket ================*/
+
+.route-ticket{
+    background:#fff;
+    border-radius:22px;
+    border:1px dashed rgba(224,87,12,.5);
+    box-shadow:0 20px 45px rgba(110,29,29,.08);
+    padding:56px 30px 40px;
+    position:relative;
+}
+
+.timeline{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:0;
+}
+
+.timeline-item{
+    text-align:center;
+    width:130px;
+}
+
+.circle{
+    width:78px;
+    height:78px;
+    border-radius:50%;
+    background:linear-gradient(135deg, var(--kesariya), var(--kesariya-dark));
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#fff;
+    font-size:26px;
+    margin:auto;
+    box-shadow:0 10px 25px rgba(224,87,12,.3);
+    transition:.35s;
+    border:3px solid var(--ivory);
+    outline:2px solid var(--marigold);
+}
+
+.circle:hover{
+    transform:scale(1.1);
+}
+
+.line{
+    width:70px;
+    height:3px;
+    background:repeating-linear-gradient(90deg, var(--kesariya) 0 8px, transparent 8px 14px);
+    margin-top:38px;
+}
+
+.timeline-item h5{
+    margin-top:14px;
+    font-weight:700;
+    color:var(--maroon);
+    font-family:'Hind',sans-serif;
+}
+
+@media(max-width:768px){
+    .timeline{ flex-direction:column; align-items:center; }
+    .line{ width:3px; height:44px; margin:0; }
+    .timeline-item{ width:auto; }
+}
+
+/*================ Gallery ================*/
+
+.gallery-img{
+    width:100%;
+    height:270px;
+    object-fit:cover;
+    border-radius:18px;
+    cursor:pointer;
+    transition:.4s;
+    box-shadow:0 10px 30px rgba(110,29,29,.12);
+    border:1px solid var(--line);
+}
+
+.gallery-img:hover{
+    transform:scale(1.03);
+    box-shadow:0 22px 44px rgba(224,87,12,.22);
+}
+
+/*================ Registration ================*/
+
+.register-list{
+    background:transparent;
+}
+
+.register-list .list-group-item{
+    background:transparent;
+    border:none;
+    border-bottom:1px solid var(--line);
+    padding:14px 0;
+    color:var(--ink);
+    font-size:16px;
+}
+
+.qr-card{
+    background:#fff;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 15px 40px rgba(110,29,29,.1);
+    border:1px solid var(--line);
+    display:inline-block;
+}
+
+.qr-placeholder{
+    width:240px;
+    height:240px;
+    border:2px dashed rgba(224,87,12,.4);
+    border-radius:14px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    color:var(--kesariya);
+    gap:10px;
+    background:var(--ivory-deep);
+}
+
+.qr-placeholder i{ font-size:42px; }
+.qr-placeholder span{ font-size:13px; color:var(--ink-soft); text-align:center; padding:0 16px; }
+
+/*================ Payment ================*/
+
+.payment-card{
+    background:#fff;
+    padding:44px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 18px 44px rgba(110,29,29,.1);
+    transition:.35s;
+    border:1px solid var(--line);
+}
+
+.payment-card:hover{
+    transform:translateY(-6px);
+}
+
+.upi-row{
+    display:inline-flex;
+    align-items:center;
+    gap:14px;
+    background:var(--ivory-deep);
+    border-radius:50px;
+    padding:10px 22px;
+    margin-top:6px;
+}
+
+.upi-row h5{
+    color:var(--kesariya-dark);
+    margin:0;
+    font-family:'Rajdhani',sans-serif;
+    font-weight:700;
+    letter-spacing:.5px;
+}
+
+/*================ Contact ================*/
+
+.contact-card{
+    background:#fff;
+    padding:38px;
+    border-radius:20px;
+    box-shadow:0 12px 30px rgba(110,29,29,.08);
+    border:1px solid var(--line);
+    height:100%;
+}
+
+.contact-card h4{
+    color:var(--maroon);
+    margin-bottom:20px;
+}
+
+.contact-card p{
+    color:var(--ink-soft);
+    margin-bottom:8px;
+}
+
+.map-frame{
+    border-radius:20px;
+    overflow:hidden;
+    height:100%;
+    min-height:300px;
+    box-shadow:0 12px 30px rgba(110,29,29,.08);
+    border:1px solid var(--line);
+}
+
+/*================ Share ================*/
+
+#share{
+    background:linear-gradient(135deg, var(--maroon), var(--kesariya-dark));
+    color:#fff;
+    text-align:center;
+}
+
+#share h2{ color:#fff; }
+#share p{ color:rgba(255,255,255,.85); }
+
+.btn-success{
+    background:#128C4A;
+    border:none;
+    font-family:'Rajdhani',sans-serif;
+    font-weight:600;
+    letter-spacing:1px;
+    border-radius:50px;
+    padding:14px 34px;
+}
+
+.btn-success:hover{ background:#0e7a3f; }
+
+/*================ Footer ================*/
+
+footer{
+    background:var(--maroon);
+    color:#fff;
+    padding:44px 0 30px;
+    text-align:center;
+}
+
+footer h3{
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+footer p{
+    color:rgba(255,255,255,.75);
+    margin-top:4px;
+}
+
+/*================ WhatsApp Float ================*/
+
+.whatsapp{
+    position:fixed;
+    right:20px;
+    bottom:25px;
+    width:58px;
+    height:58px;
+    background:#25D366;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#fff;
+    font-size:28px;
+    text-decoration:none;
+    box-shadow:0 10px 22px rgba(0,0,0,.25);
+    z-index:999;
+    transition:.3s;
+}
+
+.whatsapp:hover{ transform:scale(1.08); color:#fff; }
+
+/*================ Top Button ================*/
+
+#topBtn{
+    position:fixed;
+    left:20px;
+    bottom:25px;
+    width:52px;
+    height:52px;
+    border:none;
+    background:var(--kesariya);
+    color:#fff;
+    border-radius:50%;
+    font-size:20px;
+    cursor:pointer;
+    display:none;
+    z-index:999;
+    box-shadow:0 10px 22px rgba(0,0,0,.2);
+}
+
+/*================ Floating Register Button ================*/
+
+.floating-register{
+    position:fixed;
+    right:20px;
+    bottom:92px;
+    background:var(--kesariya);
+    color:#fff;
+    padding:13px 20px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:600;
+    font-family:'Rajdhani',sans-serif;
+    letter-spacing:1px;
+    box-shadow:0 10px 25px rgba(224,87,12,.35);
+    z-index:999;
+    transition:.3s;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.floating-register:hover{
+    background:var(--marigold);
+    color:var(--ink);
+    transform:translateY(-4px);
+}
+
+@media(max-width:768px){
+    .floating-register{ padding:11px 16px; font-size:13px; right:15px; bottom:88px; }
+}
+
+/*================ Loader ================*/
+
+#loader{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(135deg, var(--kesariya), var(--maroon));
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:99999;
+    transition:.6s;
+}
+
+.loader-content{ text-align:center; color:#fff; }
+
+.loader-content h3{ font-size:24px; margin-top:6px; }
+.loader-content p{ font-family:'Rajdhani',sans-serif; letter-spacing:2px; margin-top:6px; color:var(--ivory-deep); }
+
+.spinner{
+    width:70px;
+    height:70px;
+    border:6px solid rgba(255,255,255,.3);
+    border-top:6px solid var(--marigold);
+    border-radius:50%;
+    margin:auto;
+    animation:spin 1s linear infinite;
+    margin-bottom:20px;
+}
+
+@keyframes spin{
+    0%{ transform:rotate(0deg); }
+    100%{ transform:rotate(360deg); }
+}
+
+/*================ DARK MODE ================*/
+
+.dark-mode{
+    background:#181210;
+    color:#F2E9E0;
+}
+
+.dark-mode section{ background:#181210 !important; }
+.dark-mode .bg-sand{ background:#211815 !important; }
+
+.dark-mode .about-card,
+.dark-mode .schedule-box,
+.dark-mode .payment-card,
+.dark-mode .contact-card,
+.dark-mode .route-ticket,
+.dark-mode .qr-card{
+    background:#241a16;
+    color:#F2E9E0;
+    border-color:rgba(242,160,7,.15);
+}
+
+.dark-mode .qr-placeholder{
+    background:#1c1512;
+}
+
+.dark-mode footer{ background:#0f0a08; }
+
+.dark-mode h1, .dark-mode h2, .dark-mode h3,
+.dark-mode h4, .dark-mode h5, .dark-mode p,
+.dark-mode .section-head p, .dark-mode .about-card p,
+.dark-mode .schedule-box p{
+    color:#F2E9E0;
+}
+
+.dark-mode .section-head p,
+.dark-mode .about-card p,
+.dark-mode .contact-card p{
+    color:#C9B8AC;
+}
+
+/* ================= Responsive ================= */
+
+@media(max-width:768px){
+    .hero-content h1{ font-size:46px; }
+    .hero-content h2{ font-size:24px; }
+    .hero-content p.route{ font-size:19px; letter-spacing:1px; }
+    .navbar-brand{ font-size:21px; }
+    .section-head h2{ font-size:30px; }
+    section{ padding:64px 0; }
+}
